@@ -101,6 +101,28 @@ export class ScrollController {
             },
           }
         );
+
+        // The response panel (write/draw/voice) fades in a beat after the
+        // question itself, so it never feels like a jarring modal dropping in.
+        const responsePanel = content.querySelector(".response-panel");
+        if (responsePanel) {
+          gsap.fromTo(
+            responsePanel,
+            { opacity: 0, y: prefersReducedMotion ? 0 : 16 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: prefersReducedMotion ? 0.3 : 1.2,
+              delay: prefersReducedMotion ? 0 : 0.4,
+              ease: "power2.inOut",
+              scrollTrigger: {
+                trigger: el,
+                start: "top 80%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        }
       }
     });
   }
