@@ -1,0 +1,22 @@
+/*
+  Locally bundled fonts (npm packages, zero network requests at runtime).
+  Fraunces stands in for Canela/Playfair — an elegant, oversized display
+  serif with a true italic for emotional emphasis. Inter is tracked out
+  and set in small caps for labels. Source Serif 4 is the warm, readable
+  body face.
+*/
+@import "@fontsource/fraunces/400.css";
+@import "@fontsource/fraunces/400-italic.css";
+@import "@fontsource/fraunces/500.css";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/source-serif-4/400.css";
+@import "@fontsource/source-serif-4/400-italic.css";
+@import "@fontsource/source-serif-4/600.css";
+
+:root {
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-label: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+}

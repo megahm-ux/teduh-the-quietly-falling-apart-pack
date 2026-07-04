@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Strict, fully-offline CSP: no remote fetches of any kind are ever
+      needed by this app. blob: is required for the drawing canvas export
+      and recorded voice-note playback.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self';"
+    />
+    <link rel="icon" href="data:," />
+    <title>Teduh — The Quietly Falling Apart Pack</title>
+    <meta name="description" content="Gentle things for hard weeks. An offline, cinematic companion to the Teduh journal pack." />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene-canvas" aria-hidden="true"></canvas>
+      <div id="grain-overlay" aria-hidden="true"></div>
+      <div id="scroll-track"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

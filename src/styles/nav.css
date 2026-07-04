@@ -1,0 +1,57 @@
+.scene-nav {
+  position: fixed;
+  top: 50%;
+  right: var(--space-md);
+  transform: translateY(-50%);
+  z-index: var(--z-nav);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: none;
+  padding: var(--space-2xs);
+}
+
+.scene-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.scene-nav__dot {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-ink-faint);
+  opacity: 0.35;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: opacity var(--duration-medium) var(--ease-quiet), transform var(--duration-medium) var(--ease-quiet);
+}
+
+.scene-nav__limb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-bg);
+}
+
+.scene-nav__dot:hover {
+  opacity: 0.7;
+}
+
+.scene-nav__dot.is-active {
+  opacity: 1;
+  transform: scale(1.35);
+}
+
+@media (max-width: 720px) {
+  .scene-nav {
+    right: var(--space-xs);
+    gap: 7px;
+  }
+  .scene-nav__dot {
+    width: 8px;
+    height: 8px;
+  }
+}
